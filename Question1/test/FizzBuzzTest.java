@@ -47,4 +47,18 @@ public class FizzBuzzTest {
         //Assert
         assertEquals(expected, actual);
     }
+    @Test
+    public void testFourNumbers() {
+        // Checks a regular number following Fizz.
+
+        //Arrange
+        int n=4;
+        String expected="1,2,Fizz,4";
+
+        //Act
+        String actual=FizzBuzz.fizzBuzz(n);
+
+        //Assert
+        assertEquals(expected, actual);
+    }
 }
