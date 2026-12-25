@@ -5,11 +5,26 @@ public class FizzBuzzTest {
 
     @Test
     public void testLowerBoundary() {
-        //Lower boundary: the minimum valid input.
+        // Lower boundary: the minimum valid input.
 
         //Arrange
         int n=1;
         String expected="1";
+
+        //Act
+        String actual=FizzBuzz.fizzBuzz(n);
+
+        //Assert
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testTwoNumbers() {
+        // Checks two regular numbers separated by a comma.
+
+        //Arrange
+        int n=2;
+        String expected="1,2";
 
         //Act
         String actual=FizzBuzz.fizzBuzz(n);
