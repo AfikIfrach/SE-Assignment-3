@@ -8,11 +8,11 @@ public class FizzBuzzTest {
         // Lower boundary: the minimum valid input.
 
         //Arrange
-        int n=1;
-        String expected="1";
+        int n = 1;
+        String expected = "1";
 
         //Act
-        String actual=FizzBuzz.fizzBuzz(n);
+        String actual = FizzBuzz.fizzBuzz(n);
 
         //Assert
         assertEquals(expected, actual);
@@ -23,11 +23,11 @@ public class FizzBuzzTest {
         // Checks two regular numbers separated by a comma.
 
         //Arrange
-        int n=2;
-        String expected="1,2";
+        int n = 2;
+        String expected = "1,2";
 
         //Act
-        String actual=FizzBuzz.fizzBuzz(n);
+        String actual = FizzBuzz.fizzBuzz(n);
 
         //Assert
         assertEquals(expected, actual);
@@ -38,11 +38,11 @@ public class FizzBuzzTest {
         // Checks the first number divisible by 3.
 
         //Arrange
-        int n=3;
-        String expected="1,2,Fizz";
+        int n = 3;
+        String expected = "1,2,Fizz";
 
         //Act
-        String actual=FizzBuzz.fizzBuzz(n);
+        String actual = FizzBuzz.fizzBuzz(n);
 
         //Assert
         assertEquals(expected, actual);
@@ -53,11 +53,11 @@ public class FizzBuzzTest {
         // Checks a regular number following Fizz.
 
         //Arrange
-        int n=4;
-        String expected="1,2,Fizz,4";
+        int n = 4;
+        String expected = "1,2,Fizz,4";
 
         //Act
-        String actual=FizzBuzz.fizzBuzz(n);
+        String actual = FizzBuzz.fizzBuzz(n);
 
         //Assert
         assertEquals(expected, actual);
@@ -68,13 +68,29 @@ public class FizzBuzzTest {
         // Checks the first number divisible by 5.
 
         //Arrange
-        int n=5;
-        String expected="1,2,Fizz,4,Buzz";
+        int n = 5;
+        String expected = "1,2,Fizz,4,Buzz";
 
         //Act
-        String actual=FizzBuzz.fizzBuzz(n);
+        String actual = FizzBuzz.fizzBuzz(n);
 
         //Assert
         assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testDivisibleByThreeAndFive() {
+        // Checks the first number divisible by both 3 and 5.
+
+        //Arrange
+        int n = 15;
+        String expected = "1,2,Fizz,4,Buzz,Fizz,7,8,Fizz,Buzz,11,Fizz,13,14,FizzBuzz";
+
+        //Act
+        String actual = FizzBuzz.fizzBuzz(n);
+
+        //Assert
+        assertEquals(expected, actual);
+
     }
 }
