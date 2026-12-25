@@ -32,4 +32,19 @@ public class FizzBuzzTest {
         //Assert
         assertEquals(expected, actual);
     }
+
+    @Test
+    public void testDivisibleByThree() {
+        // Checks the first number divisible by 3.
+
+        //Arrange
+        int n=3;
+        String expected="1,2,Fizz";
+
+        //Act
+        String actual=FizzBuzz.fizzBuzz(n);
+
+        //Assert
+        assertEquals(expected, actual);
+    }
 }
