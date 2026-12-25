@@ -47,6 +47,7 @@ public class FizzBuzzTest {
         //Assert
         assertEquals(expected, actual);
     }
+
     @Test
     public void testFourNumbers() {
         // Checks a regular number following Fizz.
@@ -54,6 +55,21 @@ public class FizzBuzzTest {
         //Arrange
         int n=4;
         String expected="1,2,Fizz,4";
+
+        //Act
+        String actual=FizzBuzz.fizzBuzz(n);
+
+        //Assert
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testDivisibleByFive() {
+        // Checks the first number divisible by 5.
+
+        //Arrange
+        int n=5;
+        String expected="1,2,Fizz,4,Buzz";
 
         //Act
         String actual=FizzBuzz.fizzBuzz(n);
