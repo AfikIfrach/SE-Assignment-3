@@ -72,4 +72,11 @@ public class ProjectManager {
         }
         return null;
     }
+
+    public void setCurrentDate(LocalDate date) {
+    }
+
+    public int getProjectCount() {
+        return projects.size();
+    }
 }

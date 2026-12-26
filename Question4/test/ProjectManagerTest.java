@@ -294,4 +294,108 @@ public class ProjectManagerTest {
             assertEquals(0, projectCode);
         }
     }
+
+    @Test
+    public void testDuplicateProjectName() {
+        ProjectManager manager = new ProjectManager();
+
+        Proposer first = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Company A");
+
+        Proposer second = new Proposer("Dan", "Levi",
+                "dan@example.com", "0509876543", "Company B");
+
+        int firstCode = manager.addProject("Tetris",
+                "First game", 250, first, true, true);
+
+        int secondCode = manager.addProject("Tetris",
+                "Second game", 250, second, true, true);
+
+        assertTrue(firstCode > 0);
+        assertEquals(0, secondCode);
+    }
+
+    @Test
+    public void testDuplicateNameWithSpaces() {
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Company");
+
+        manager.addProject("Tetris",
+                "Game", 250, proposer, true, true);
+
+        int code = manager.addProject("  Tetris  ",
+                "Game", 250, proposer, true, true);
+
+        assertEquals(0, code);
+    }
+
+    @Test
+    public void testCaseSensitiveProjectName() {
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Company");
+
+        int firstCode = manager.addProject("Tetris",
+                "Game", 250, proposer, true, true);
+
+        int secondCode = manager.addProject("tetris",
+                "Game", 250, proposer, true, true);
+
+        assertTrue(firstCode > 0);
+        assertTrue(secondCode > 0);
+        assertNotEquals(firstCode, secondCode);
+    }
+
+    @Test
+    public void testSameNameInDifferentYears() {
+        ProjectManager manager =
+                new ProjectManager(LocalDate.of(2026, 12, 31));
+
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Company");
+
+        int firstCode = manager.addProject("Tetris",
+                "Game", 250, proposer, true, true);
+
+        manager.setCurrentDate(LocalDate.of(2027, 1, 1));
+
+        int secondCode = manager.addProject("Tetris",
+                "Game", 250, proposer, true, true);
+
+        assertTrue(firstCode > 0);
+        assertTrue(secondCode > 0);
+        assertNotEquals(firstCode, secondCode);
+
+        assertEquals(LocalDate.of(2027, 1, 1),
+                manager.getProjectByCode(secondCode).getCreationDate());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    public void testOptionalOrganization(String organization) {
+        ProjectManager manager = new ProjectManager();
+
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", organization);
+
+        int code = manager.addProject("Tetris",
+                "Game", 250, proposer, true, true);
+
+        assertTrue(code > 0);
+    }
+
+    @Test
+    public void testRejectedProjectIsNotSaved() {
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Company");
+
+        int code = manager.addProject("Tetris",
+                "Game", 199, proposer, true, true);
+
+        assertEquals(0, code);
+        assertEquals(0, manager.getProjectCount());
+    }
 }
