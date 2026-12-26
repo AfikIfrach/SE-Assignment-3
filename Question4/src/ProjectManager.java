@@ -109,6 +109,39 @@ public class ProjectManager {
                             String[] studentIds,
                             String supervisor) {
 
+        if (!identified ||
+                !registeredStudents.contains(requestingStudentId)) {
+            return 0;
+        }
+
+        if (studentIds == null || studentIds.length != 2) {
+            return 0;
+        }
+
+        if (isInvalidText(studentIds[0]) ||
+                isInvalidText(studentIds[1])) {
+            return 0;
+        }
+
+        if (studentIds[0].equals(studentIds[1])) {
+            return 0;
+        }
+
+        for (String studentId : studentIds) {
+            if (!registeredStudents.contains(studentId)) {
+                return 0;
+            }
+        }
+
+        if (!studentIds[0].equals(requestingStudentId) &&
+                !studentIds[1].equals(requestingStudentId)) {
+            return 0;
+        }
+
+        if (isInvalidText(supervisor)) {
+            return 0;
+        }
+
         Project project = getProjectByCode(projectCode);
 
         project.registerTeam(studentIds, supervisor);
