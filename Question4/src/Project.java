@@ -27,4 +27,8 @@ public class Project {
     public int getHours() {
         return hours;
     }
+
+    public Proposer getProposer() {
+        return null;
+    }
 }

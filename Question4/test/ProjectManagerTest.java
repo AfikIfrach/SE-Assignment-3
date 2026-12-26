@@ -90,4 +90,27 @@ public class ProjectManagerTest {
         assertEquals("Tetris game", project.getDescription());
         assertEquals(250, project.getHours());
     }
+
+    @Test
+    public void testProposerDetailsAreSaved() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 250, proposer, true, true);
+
+        Proposer savedProposer = manager.getProjectByCode(projectCode)
+                .getProposer();
+
+        // Assert
+        assertNotNull(savedProposer);
+        assertEquals("David", savedProposer.getFirstName());
+        assertEquals("Cohen", savedProposer.getLastName());
+        assertEquals("david@example.com", savedProposer.getEmail());
+        assertEquals("0501234567", savedProposer.getPhone());
+        assertEquals("Software Company", savedProposer.getOrganization());
+    }
 }
