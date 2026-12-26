@@ -3,13 +3,15 @@ public class Project {
     private String name;
     private String description;
     private int hours;
+    private Proposer proposer;
 
     public Project(int projectCode, String name, String description,
-                   int hours) {
+                   int hours, Proposer proposer) {
         this.projectCode = projectCode;
         this.name = name;
         this.description = description;
         this.hours = hours;
+        this.proposer = proposer;
     }
 
     public int getProjectCode() {
@@ -29,6 +31,6 @@ public class Project {
     }
 
     public Proposer getProposer() {
-        return null;
+        return proposer;
     }
 }
