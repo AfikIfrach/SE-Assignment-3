@@ -29,6 +29,19 @@ public class ProjectManager {
             return 0;
         }
 
+        if (isInvalidText(projectName) ||
+                isInvalidText(projectDescription)) {
+            return 0;
+        }
+
+        if (proposer == null ||
+                isInvalidText(proposer.getFirstName()) ||
+                isInvalidText(proposer.getLastName()) ||
+                isInvalidText(proposer.getEmail()) ||
+                isInvalidText(proposer.getPhone())) {
+            return 0;
+        }
+
         int projectCode = nextProjectCode++;
 
         LocalDate creationDate;
@@ -45,6 +58,10 @@ public class ProjectManager {
         projects.add(project);
 
         return projectCode;
+    }
+
+    private boolean isInvalidText(String text) {
+        return text == null || text.isBlank();
     }
 
     public Project getProjectByCode(int projectCode) {
