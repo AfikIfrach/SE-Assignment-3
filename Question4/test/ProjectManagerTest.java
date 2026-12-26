@@ -150,4 +150,34 @@ public class ProjectManagerTest {
         // Assert
         assertEquals(creationDate, project.getCreationDate());
     }
+
+    @Test
+    public void testUnregisteredUserCannotAddProject() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 250, proposer, false, true);
+
+        // Assert
+        assertEquals(0, projectCode);
+    }
+
+    @Test
+    public void testUnidentifiedUserCannotAddProject() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 250, proposer, true, false);
+
+        // Assert
+        assertEquals(0, projectCode);
+    }
 }
