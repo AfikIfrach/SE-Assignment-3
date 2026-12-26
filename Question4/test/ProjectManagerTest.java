@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import java.time.LocalDate;
 
 public class ProjectManagerTest {
     @Test
@@ -129,5 +130,24 @@ public class ProjectManagerTest {
 
         // Assert
         assertEquals("בבדיקה", project.getStatus());
+    }
+
+    @Test
+    public void testProjectCreationDate() {
+        // Arrange
+        LocalDate creationDate = LocalDate.of(2026, 12, 26);
+        ProjectManager manager = new ProjectManager(creationDate);
+
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 250, proposer, true, true);
+
+        Project project = manager.getProjectByCode(projectCode);
+
+        // Assert
+        assertEquals(creationDate, project.getCreationDate());
     }
 }

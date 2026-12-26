@@ -1,8 +1,15 @@
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 public class ProjectManager {
     private int nextProjectCode = 1;
     private ArrayList<Project> projects = new ArrayList<>();
+
+    public ProjectManager() {
+    }
+
+    public ProjectManager(LocalDate creationDate) {
+    }
 
     public int addProject(String projectName, String projectDescription,
                           int projectHours, Proposer proposer,

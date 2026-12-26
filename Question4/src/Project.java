@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+
 public class Project {
     private int projectCode;
     private String name;
@@ -37,5 +39,9 @@ public class Project {
 
     public String getStatus() {
         return status;
+    }
+
+    public LocalDate getCreationDate() {
+        return null;
     }
 }
