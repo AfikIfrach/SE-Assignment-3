@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.time.LocalDate;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class ProjectManagerTest {
     @Test
@@ -239,5 +242,56 @@ public class ProjectManagerTest {
 
         // Assert
         assertEquals(0, projectCode);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    public void testInvalidProjectDetails(String invalidValue) {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int firstCode = manager.addProject(invalidValue,
+                "Tetris game", 250, proposer, true, true);
+
+        int secondCode = manager.addProject("Tetris",
+                invalidValue, 250, proposer, true, true);
+
+        // Assert
+        assertEquals(0, firstCode);
+        assertEquals(0, secondCode);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    public void testInvalidProposerDetails(String invalidValue) {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+
+        Proposer[] proposers = {
+                new Proposer(invalidValue, "Cohen",
+                        "david@example.com", "0501234567", "Company"),
+
+                new Proposer("David", invalidValue,
+                        "david@example.com", "0501234567", "Company"),
+
+                new Proposer("David", "Cohen",
+                        invalidValue, "0501234567", "Company"),
+
+                new Proposer("David", "Cohen",
+                        "david@example.com", invalidValue, "Company")
+        };
+
+        // Act and Assert
+        for (Proposer proposer : proposers) {
+            int projectCode = manager.addProject("Tetris",
+                    "Tetris game", 250, proposer, true, true);
+
+            assertEquals(0, projectCode);
+        }
     }
 }
