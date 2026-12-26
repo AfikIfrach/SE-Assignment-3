@@ -5,6 +5,8 @@ public class ProjectManager {
     private int nextProjectCode = 1;
     private ArrayList<Project> projects = new ArrayList<>();
     private LocalDate fixedDate;
+    private int nextAccessCode = 1;
+    private ArrayList<String> registeredStudents = new ArrayList<>();
 
     public ProjectManager() {
         this.fixedDate = null;
@@ -90,9 +92,15 @@ public class ProjectManager {
     }
 
     public void approveProject(int projectCode) {
+        Project project = getProjectByCode(projectCode);
+
+        if (project != null) {
+            project.approve();
+        }
     }
 
     public void addRegisteredStudent(String studentId) {
+        registeredStudents.add(studentId);
     }
 
     public int registerTeam(int projectCode,
@@ -100,6 +108,11 @@ public class ProjectManager {
                             boolean identified,
                             String[] studentIds,
                             String supervisor) {
-        return 0;
+
+        Project project = getProjectByCode(projectCode);
+
+        project.registerTeam(studentIds, supervisor);
+
+        return nextAccessCode++;
     }
 }

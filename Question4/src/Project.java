@@ -6,8 +6,10 @@ public class Project {
     private String description;
     private int hours;
     private Proposer proposer;
-    private String status = "בבדיקה";
     private LocalDate creationDate;
+    private String status = "בבדיקה";
+    private String[] studentIds;
+    private String supervisor;
 
     public Project(int projectCode, String name,
                    String description, int hours,
@@ -40,19 +42,29 @@ public class Project {
         return proposer;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
     public LocalDate getCreationDate() {
         return creationDate;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
     public String[] getStudentIds() {
-        return null;
+        return studentIds == null ? null : studentIds.clone();
     }
 
     public String getSupervisor() {
-        return null;
+        return supervisor;
+    }
+
+    public void approve() {
+        status = "מאושר";
+    }
+
+    public void registerTeam(String[] studentIds, String supervisor) {
+        this.studentIds = studentIds.clone();
+        this.supervisor = supervisor;
+        this.status = "בביצוע";
     }
 }
