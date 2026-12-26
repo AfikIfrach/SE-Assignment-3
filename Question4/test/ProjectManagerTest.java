@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class ProjectManagerTest {
     @Test
@@ -53,5 +54,20 @@ public class ProjectManagerTest {
         assertTrue(firstProjectCode > 0);
         assertTrue(secondProjectCode > 0);
         assertNotEquals(firstProjectCode, secondProjectCode);
+    }
+
+    @Test
+    public void testProjectIsSaved() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 250, proposer, true, true);
+
+        // Assert
+        assertNotNull(manager.getProjectByCode(projectCode));
     }
 }

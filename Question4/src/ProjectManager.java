@@ -6,4 +6,8 @@ public class ProjectManager {
                           boolean registered, boolean identified){
         return nextProjectCode++;
     }
+
+    public Project getProjectByCode(int projectCode) {
+        return null;
+    }
 }
