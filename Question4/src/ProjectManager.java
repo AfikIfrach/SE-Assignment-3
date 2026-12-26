@@ -42,8 +42,6 @@ public class ProjectManager {
             return 0;
         }
 
-        int projectCode = nextProjectCode++;
-
         LocalDate creationDate;
 
         if (fixedDate == null) {
@@ -51,6 +49,16 @@ public class ProjectManager {
         } else {
             creationDate = fixedDate;
         }
+
+        for (Project project : projects) {
+            if (project.getName().strip().equals(projectName.strip()) &&
+                    project.getCreationDate().getYear() ==
+                            creationDate.getYear()) {
+                return 0;
+            }
+        }
+
+        int projectCode = nextProjectCode++;
 
         Project project = new Project(projectCode, projectName,
                 projectDescription, projectHours, proposer, creationDate);
@@ -74,6 +82,7 @@ public class ProjectManager {
     }
 
     public void setCurrentDate(LocalDate date) {
+        this.fixedDate = date;
     }
 
     public int getProjectCount() {
