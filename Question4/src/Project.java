@@ -7,14 +7,17 @@ public class Project {
     private int hours;
     private Proposer proposer;
     private String status = "בבדיקה";
+    private LocalDate creationDate;
 
-    public Project(int projectCode, String name, String description,
-                   int hours, Proposer proposer) {
+    public Project(int projectCode, String name,
+                   String description, int hours,
+                   Proposer proposer, LocalDate creationDate) {
         this.projectCode = projectCode;
         this.name = name;
         this.description = description;
         this.hours = hours;
         this.proposer = proposer;
+        this.creationDate = creationDate;
     }
 
     public int getProjectCode() {
@@ -42,6 +45,6 @@ public class Project {
     }
 
     public LocalDate getCreationDate() {
-        return null;
+        return creationDate;
     }
 }
