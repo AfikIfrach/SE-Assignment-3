@@ -25,6 +25,10 @@ public class ProjectManager {
             return 0;
         }
 
+        if (projectHours < 200 || projectHours > 300) {
+            return 0;
+        }
+
         int projectCode = nextProjectCode++;
 
         LocalDate creationDate;
