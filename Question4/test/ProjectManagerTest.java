@@ -180,4 +180,64 @@ public class ProjectManagerTest {
         // Assert
         assertEquals(0, projectCode);
     }
+
+    @Test
+    public void testHoursBelowMinimum() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 199, proposer, true, true);
+
+        // Assert
+        assertEquals(0, projectCode);
+    }
+
+    @Test
+    public void testMinimumHours() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 200, proposer, true, true);
+
+        // Assert
+        assertTrue(projectCode > 0);
+    }
+
+    @Test
+    public void testMaximumHours() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 300, proposer, true, true);
+
+        // Assert
+        assertTrue(projectCode > 0);
+    }
+
+    @Test
+    public void testHoursAboveMaximum() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 301, proposer, true, true);
+
+        // Assert
+        assertEquals(0, projectCode);
+    }
 }
