@@ -21,7 +21,12 @@ public class ProjectManager {
                           boolean registered,
                           boolean identified) {
 
+        if (!registered || !identified) {
+            return 0;
+        }
+
         int projectCode = nextProjectCode++;
+
         LocalDate creationDate;
 
         if (fixedDate == null) {
@@ -29,8 +34,10 @@ public class ProjectManager {
         } else {
             creationDate = fixedDate;
         }
+
         Project project = new Project(projectCode, projectName,
                 projectDescription, projectHours, proposer, creationDate);
+
         projects.add(project);
 
         return projectCode;
