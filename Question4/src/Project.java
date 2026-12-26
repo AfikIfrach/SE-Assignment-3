@@ -47,4 +47,12 @@ public class Project {
     public LocalDate getCreationDate() {
         return creationDate;
     }
+
+    public String[] getStudentIds() {
+        return null;
+    }
+
+    public String getSupervisor() {
+        return null;
+    }
 }

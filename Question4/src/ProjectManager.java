@@ -88,4 +88,18 @@ public class ProjectManager {
     public int getProjectCount() {
         return projects.size();
     }
+
+    public void approveProject(int projectCode) {
+    }
+
+    public void addRegisteredStudent(String studentId) {
+    }
+
+    public int registerTeam(int projectCode,
+                            String requestingStudentId,
+                            boolean identified,
+                            String[] studentIds,
+                            String supervisor) {
+        return 0;
+    }
 }
