@@ -148,4 +148,11 @@ public class ProjectManager {
 
         return nextAccessCode++;
     }
+
+    public void assignSupervisor(int projectCode, String supervisor) {
+    }
+
+    public String getLastRejectionReason() {
+        return "";
+    }
 }

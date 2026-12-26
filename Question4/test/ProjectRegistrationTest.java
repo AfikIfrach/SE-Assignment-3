@@ -143,4 +143,112 @@ public class ProjectRegistrationTest {
 
         assertEquals(0, code);
     }
+
+    @Test
+    public void testNonExistingProject() {
+        ProjectManager manager = createManager();
+        String[] ids = {"111111111", "222222222"};
+
+        int code = manager.registerTeam(999,
+                "111111111", true, ids, "Dr. Cohen");
+
+        assertEquals(0, code);
+        assertFalse(manager.getLastRejectionReason().isBlank());
+    }
+
+    @Test
+    public void testUnapprovedProject() {
+        ProjectManager manager = createManager();
+
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Company");
+
+        int projectCode = manager.addProject("Sudoku",
+                "Game", 250, proposer, true, true);
+
+        String[] ids = {"111111111", "222222222"};
+
+        int code = manager.registerTeam(projectCode,
+                "111111111", true, ids, "Dr. Cohen");
+
+        Project project = manager.getProjectByCode(projectCode);
+
+        assertEquals(0, code);
+        assertEquals("בבדיקה", project.getStatus());
+        assertNull(project.getStudentIds());
+        assertFalse(manager.getLastRejectionReason().isBlank());
+    }
+
+    @Test
+    public void testProjectAlreadyHasTeam() {
+        ProjectManager manager = createManager();
+
+        String[] firstTeam = {"111111111", "222222222"};
+        String[] secondTeam = {"111111111", "333333333"};
+
+        int firstCode = manager.registerTeam(1,
+                "111111111", true, firstTeam, "Dr. Cohen");
+
+        int secondCode = manager.registerTeam(1,
+                "111111111", true, secondTeam, "Dr. Cohen");
+
+        Project project = manager.getProjectByCode(1);
+
+        assertTrue(firstCode > 0);
+        assertEquals(0, secondCode);
+        assertArrayEquals(firstTeam, project.getStudentIds());
+        assertEquals("בביצוע", project.getStatus());
+        assertFalse(manager.getLastRejectionReason().isBlank());
+    }
+
+    @Test
+    public void testExistingSupervisorIsPreserved() {
+        ProjectManager manager = createManager();
+        manager.assignSupervisor(1, "Dr. Cohen");
+
+        String[] ids = {"111111111", "222222222"};
+
+        int code = manager.registerTeam(1,
+                "111111111", true, ids, "Dr. Cohen");
+
+        assertTrue(code > 0);
+        assertEquals("Dr. Cohen",
+                manager.getProjectByCode(1).getSupervisor());
+    }
+
+    @Test
+    public void testChangingSupervisorIsRejected() {
+        ProjectManager manager = createManager();
+        manager.assignSupervisor(1, "Dr. Cohen");
+
+        String[] ids = {"111111111", "222222222"};
+
+        int code = manager.registerTeam(1,
+                "111111111", true, ids, "Dr. Levi");
+
+        Project project = manager.getProjectByCode(1);
+
+        assertEquals(0, code);
+        assertEquals("Dr. Cohen", project.getSupervisor());
+        assertEquals("מאושר", project.getStatus());
+        assertNull(project.getStudentIds());
+        assertFalse(manager.getLastRejectionReason().isBlank());
+    }
+
+    @Test
+    public void testRejectionReasonAndUnchangedProject() {
+        ProjectManager manager = createManager();
+        String[] ids = {"111111111", "222222222"};
+
+        int code = manager.registerTeam(1,
+                "111111111", false, ids, "Dr. Cohen");
+
+        Project project = manager.getProjectByCode(1);
+
+        assertEquals(0, code);
+        assertFalse(manager.getLastRejectionReason().isBlank());
+        assertEquals("מאושר", project.getStatus());
+        assertNull(project.getStudentIds());
+        assertNull(project.getSupervisor());
+    }
 }
