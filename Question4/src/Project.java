@@ -1,8 +1,15 @@
 public class Project {
     private int projectCode;
+    private String name;
+    private String description;
+    private int hours;
 
-    public Project(int projectCode) {
+    public Project(int projectCode, String name, String description,
+                   int hours) {
         this.projectCode = projectCode;
+        this.name = name;
+        this.description = description;
+        this.hours = hours;
     }
 
     public int getProjectCode() {
@@ -10,14 +17,14 @@ public class Project {
     }
 
     public String getName() {
-        return null;
+        return name;
     }
 
     public String getDescription() {
-        return null;
+        return description;
     }
 
     public int getHours() {
-        return 0;
+        return hours;
     }
 }

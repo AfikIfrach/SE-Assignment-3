@@ -8,7 +8,8 @@ public class ProjectManager {
                           int projectHours, Proposer proposer,
                           boolean registered, boolean identified){
         int projectCode = nextProjectCode++;
-        Project project = new Project(projectCode);
+        Project project = new Project(projectCode, projectName,
+                projectDescription, projectHours);
         projects.add(project);
 
         return projectCode;
