@@ -4,6 +4,7 @@ public class Project {
     private String description;
     private int hours;
     private Proposer proposer;
+    private String status = "בבדיקה";
 
     public Project(int projectCode, String name, String description,
                    int hours, Proposer proposer) {
@@ -35,6 +36,6 @@ public class Project {
     }
 
     public String getStatus() {
-        return null;
+        return status;
     }
 }
