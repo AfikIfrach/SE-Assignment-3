@@ -59,12 +59,18 @@ public class Project {
     }
 
     public void approve() {
-        status = "מאושר";
+        if (status.equals("בבדיקה")) {
+            status = "מאושר";
+        }
     }
 
     public void registerTeam(String[] studentIds, String supervisor) {
         this.studentIds = studentIds.clone();
         this.supervisor = supervisor;
         this.status = "בביצוע";
+    }
+
+    public void assignSupervisor(String supervisor) {
+        this.supervisor = supervisor;
     }
 }

@@ -7,6 +7,7 @@ public class ProjectManager {
     private LocalDate fixedDate;
     private int nextAccessCode = 1;
     private ArrayList<String> registeredStudents = new ArrayList<>();
+    private String lastRejectionReason = "";
 
     public ProjectManager() {
         this.fixedDate = null;
@@ -109,40 +110,59 @@ public class ProjectManager {
                             String[] studentIds,
                             String supervisor) {
 
+        lastRejectionReason = "";
+
         if (!identified ||
                 !registeredStudents.contains(requestingStudentId)) {
-            return 0;
+            return rejectRegistration("Student is not registered or identified");
         }
 
         if (studentIds == null || studentIds.length != 2) {
-            return 0;
+            return rejectRegistration("Team must include exactly two students");
         }
 
         if (isInvalidText(studentIds[0]) ||
                 isInvalidText(studentIds[1])) {
-            return 0;
+            return rejectRegistration("Invalid student ID");
         }
 
         if (studentIds[0].equals(studentIds[1])) {
-            return 0;
+            return rejectRegistration("Student IDs must be different");
         }
 
         for (String studentId : studentIds) {
             if (!registeredStudents.contains(studentId)) {
-                return 0;
+                return rejectRegistration("Team member is not registered");
             }
         }
 
         if (!studentIds[0].equals(requestingStudentId) &&
                 !studentIds[1].equals(requestingStudentId)) {
-            return 0;
+            return rejectRegistration("Requesting student must be in the team");
         }
 
         if (isInvalidText(supervisor)) {
-            return 0;
+            return rejectRegistration("Supervisor is required");
         }
 
         Project project = getProjectByCode(projectCode);
+
+        if (project == null) {
+            return rejectRegistration("Project does not exist");
+        }
+
+        if (project.getStudentIds() != null) {
+            return rejectRegistration("Project already has a team");
+        }
+
+        if (!project.getStatus().equals("מאושר")) {
+            return rejectRegistration("Project is not approved");
+        }
+
+        if (project.getSupervisor() != null &&
+                !project.getSupervisor().equals(supervisor)) {
+            return rejectRegistration("Cannot change existing supervisor");
+        }
 
         project.registerTeam(studentIds, supervisor);
 
@@ -150,9 +170,22 @@ public class ProjectManager {
     }
 
     public void assignSupervisor(int projectCode, String supervisor) {
+        Project project = getProjectByCode(projectCode);
+
+        if (project != null &&
+                !isInvalidText(supervisor) &&
+                project.getSupervisor() == null &&
+                project.getStudentIds() == null) {
+            project.assignSupervisor(supervisor);
+        }
     }
 
     public String getLastRejectionReason() {
-        return "";
+        return lastRejectionReason;
+    }
+
+    private int rejectRegistration(String reason) {
+        lastRejectionReason = reason;
+        return 0;
     }
 }
