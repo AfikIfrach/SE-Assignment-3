@@ -33,4 +33,8 @@ public class Project {
     public Proposer getProposer() {
         return proposer;
     }
+
+    public String getStatus() {
+        return null;
+    }
 }

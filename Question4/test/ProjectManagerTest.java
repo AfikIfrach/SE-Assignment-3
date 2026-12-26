@@ -113,4 +113,21 @@ public class ProjectManagerTest {
         assertEquals("0501234567", savedProposer.getPhone());
         assertEquals("Software Company", savedProposer.getOrganization());
     }
+
+    @Test
+    public void testInitialProjectStatus() {
+        // Arrange
+        ProjectManager manager = new ProjectManager();
+        Proposer proposer = new Proposer("David", "Cohen",
+                "david@example.com", "0501234567", "Software Company");
+
+        // Act
+        int projectCode = manager.addProject("Tetris",
+                "Tetris game", 250, proposer, true, true);
+
+        Project project = manager.getProjectByCode(projectCode);
+
+        // Assert
+        assertEquals("בבדיקה", project.getStatus());
+    }
 }
