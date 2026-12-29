@@ -7,6 +7,9 @@ import java.time.LocalDate;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
+import projectmanagement.Project;
+import projectmanagement.ProjectManager;
+import projectmanagement.Proposer;
 
 public class ProjectManagerTest {
     @Test

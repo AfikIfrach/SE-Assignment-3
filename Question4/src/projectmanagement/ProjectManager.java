@@ -1,3 +1,5 @@
+package projectmanagement;
+
 import java.util.ArrayList;
 import java.time.LocalDate;
 
@@ -148,15 +150,15 @@ public class ProjectManager {
         Project project = getProjectByCode(projectCode);
 
         if (project == null) {
-            return rejectRegistration("Project does not exist");
+            return rejectRegistration("projectmanagement.Project does not exist");
         }
 
         if (project.getStudentIds() != null) {
-            return rejectRegistration("Project already has a team");
+            return rejectRegistration("projectmanagement.Project already has a team");
         }
 
         if (!project.getStatus().equals("מאושר")) {
-            return rejectRegistration("Project is not approved");
+            return rejectRegistration("projectmanagement.Project is not approved");
         }
 
         if (project.getSupervisor() != null &&

@@ -1,3 +1,4 @@
+package projectmanagement;
 
 public class Proposer {
     private String firstName;
